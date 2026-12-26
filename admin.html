@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel administrativo | Danky</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="admin-header">
+    <a href="index.html" class="admin-brand"><span>D</span> DANKY <small>ADMIN</small></a>
+    <div class="header-actions">
+      <a href="index.html" class="back-link">Ver site</a>
+      <button id="logoutButton" class="logout-button">Sair</button>
+    </div>
+  </header>
+
+  <main class="admin-container">
+    <section class="admin-welcome">
+      <span class="eyebrow">CENTRAL DE CONTROLE</span>
+      <h1>PAINEL <span>ADMINISTRATIVO</span></h1>
+      <p>Gerencie o cardápio e acompanhe os pedidos da Danky.</p>
+    </section>
+
+    <section class="admin-stats">
+      <article><span>Produtos cadastrados</span><strong id="productCount">0</strong></article>
+      <article><span>Pedidos recebidos</span><strong id="orderCount">0</strong></article>
+      <article><span>Pedidos novos</span><strong id="newOrderCount">0</strong></article>
+    </section>
+
+    <section class="admin-panel">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">CARDÁPIO</span>
+          <h2>GERENCIAR PRODUTOS</h2>
+        </div>
+      </div>
+
+      <form id="productForm" class="product-form">
+        <input type="hidden" id="productId">
+
+        <div class="form-grid">
+          <div>
+            <label for="productName">Nome do produto</label>
+            <input id="productName" required maxlength="100" placeholder="Ex.: Danky Burger">
+          </div>
+          <div>
+            <label for="productCategory">Categoria</label>
+            <input id="productCategory" required maxlength="50" placeholder="Ex.: Hambúrgueres">
+          </div>
+          <div>
+            <label for="productPrice">Preço (R$)</label>
+            <input id="productPrice" type="number" min="0" step="0.01" required placeholder="25.90">
+          </div>
+          <div>
+            <label for="productImage">URL da imagem</label>
+            <input id="productImage" type="url" placeholder="https://...">
+          </div>
+          <div class="wide">
+            <label for="productDescription">Descrição</label>
+            <textarea id="productDescription" maxlength="500" placeholder="Descreva o produto"></textarea>
+          </div>
+        </div>
+
+        <div class="form-options">
+          <label><input type="checkbox" id="productAvailable" checked> Disponível</label>
+          <label><input type="checkbox" id="productFeatured"> Produto em destaque</label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="admin-button" id="saveProductButton">SALVAR PRODUTO</button>
+          <button type="button" class="secondary-button" id="cancelEditButton">LIMPAR</button>
+        </div>
+        <p class="admin-message" id="productMessage"></p>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Produto</th>
+              <th>Categoria</th>
+              <th>Preço</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="productsTable">
+            <tr><td colspan="5">Carregando produtos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="admin-panel">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">VENDAS</span>
+          <h2>PEDIDOS RECEBIDOS</h2>
+        </div>
+        <button id="refreshOrdersButton" class="secondary-button">ATUALIZAR</button>
+      </div>
+
+      <div class="orders-list" id="ordersList">
+        <p>Carregando pedidos...</p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
