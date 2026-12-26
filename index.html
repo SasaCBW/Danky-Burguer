@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Danky Oficinas - Hambúrgueres artesanais, combos e bebidas. Peça agora!">
+  <title>Danky Oficinas | Hamburgueria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="#" class="brand">
+    <div class="brand-icon">D</div>
+    <div class="brand-name">
+      <strong>DANKY</strong>
+      <span>OFICINAS</span>
+    </div>
+  </a>
+
+  <nav class="desktop-nav">
+    <a href="#inicio" class="active">Início</a>
+    <a href="#promocoes">Promoções</a>
+    <a href="#cardapio">Cardápio</a>
+    <a href="#sobre">Nossa história</a>
+  </nav>
+
+  <div class="header-actions">
+    <button class="search-button" onclick="document.getElementById('search').focus()">
+      <span>⌕</span> Buscar produto
+    </button>
+    <button class="cart-header" onclick="openCart()">
+      <span>♧</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="eyebrow">DANKY OFICINAS • BURGER HOUSE</span>
+      <h1>O SABOR QUE<br>MARCA <span>!</span></h1>
+      <p>Hambúrguer de verdade. Ingredientes selecionados. Uma experiência que merece ser repetida.</p>
+      <a href="#cardapio" class="primary-button">EXPLORAR CARDÁPIO <span>→</span></a>
+      <div class="hero-bottom">
+        <span>01 — FEITO PARA QUEM AMA BURGER</span>
+        <span>QUALIDADE EM CADA DETALHE</span>
+      </div>
+    </div>
+    <div class="hero-image"></div>
+  </section>
+
+  <section class="benefits">
+    <div><span>🔥</span><p>Hambúrguer artesanal</p></div>
+    <div><span>🍔</span><p>Ingredientes selecionados</p></div>
+    <div><span>🛵</span><p>Peça sem complicação</p></div>
+  </section>
+
+  <section class="section promotions" id="promocoes">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">OFERTAS ESPECIAIS</span>
+        <h2>Promoções <span>da casa.</span></h2>
+      </div>
+      <span class="section-number">01 / OFERTAS</span>
+    </div>
+
+    <div class="promo-grid">
+      <article class="promo-card promo-orange">
+        <div>
+          <span class="promo-tag">PARA NOVOS CLIENTES</span>
+          <h3>10% OFF</h3>
+          <p>NO SEU PRIMEIRO PEDIDO</p>
+          <strong>CUPOM: PRIMEIROPE DIDO</strong>
+        </div>
+        <span class="promo-decoration">10%</span>
+      </article>
+
+      <article class="promo-card promo-black">
+        <div>
+          <span class="promo-tag">PROGRAMA DANKY</span>
+          <h3>FIDELIDADE</h3>
+          <p>Acumule pontos e troque por benefícios.</p>
+          <strong>MAIS VANTAGENS PARA VOCÊ</strong>
+        </div>
+        <span class="promo-decoration">★</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="cardapio">
+    <div class="section-heading menu-heading">
+      <div>
+        <span class="eyebrow">ESCOLHA SEU FAVORITO</span>
+        <h2>Nosso <span>cardápio.</span></h2>
+        <p>Preparado para encontrar seu próximo favorito?</p>
+      </div>
+      <div class="search-field">
+        <span>⌕</span>
+        <input id="search" type="search" placeholder="Busque por um produto...">
+      </div>
+    </div>
+
+    <div class="category-list" id="categories">
+      <button class="category active" data-category="Todos">Todos</button>
+      <button class="category" data-category="Promoções">🔥 Promoções</button>
+      <button class="category" data-category="Mais vendidos">🏆 Mais vendidos</button>
+      <button class="category" data-category="Hambúrgueres">🍔 Hambúrgueres</button>
+      <button class="category" data-category="Combos">🍟 Combos</button>
+      <button class="category" data-category="Bebidas">🥤 Bebidas</button>
+    </div>
+
+    <div id="productSections"></div>
+    <div id="emptyMessage" class="empty-message" hidden>
+      <span>🔎</span>
+      <h3>Nenhum produto encontrado</h3>
+      <p>Tente pesquisar por outro nome.</p>
+    </div>
+  </section>
+
+  <section class="about-section" id="sobre">
+    <div class="about-image">
+      <span>DANKY<br>OFICINAS</span>
+    </div>
+    <div class="about-content">
+      <span class="eyebrow">MAIS QUE UM HAMBÚRGUER</span>
+      <h2>UMA EXPERIÊNCIA<br><span>EM CADA MORDIDA.</span></h2>
+      <p>Acreditamos que um bom hambúrguer começa com bons ingredientes, preparo cuidadoso e muita dedicação.</p>
+      <a href="#cardapio" class="primary-button">ESCOLHA O SEU <span>→</span></a>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <span class="eyebrow">SUA PRÓXIMA EXPERIÊNCIA COMEÇA AQUI</span>
+    <h2>BATEU A FOME?</h2>
+    <a href="#cardapio" class="primary-button">PEÇA AGORA →</a>
+  </section>
+</main>
+
+<footer class="footer">
+  <a href="#" class="brand">
+    <div class="brand-icon">D</div>
+    <div class="brand-name"><strong>DANKY</strong><span>OFICINAS</span></div>
+  </a>
+  <p>© 2026 Danky Oficinas. Todos os direitos reservados.</p>
+  <a href="#inicio">Voltar ao topo ↑</a>
+</footer>
+
+<!-- Carrinho -->
+<div class="modal-backdrop" id="cartBackdrop" onclick="closeCart()"></div>
+<aside class="cart-panel" id="cartPanel">
+  <div class="cart-top">
+    <div>
+      <span class="eyebrow">SEU PEDIDO</span>
+      <h2>Minha sacola</h2>
+    </div>
+    <button class="close-button" onclick="closeCart()">✕</button>
+  </div>
+
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <span>🛍️</span>
+      <h3>Sua sacola está vazia</h3>
+      <p>Escolha seus favoritos no cardápio.</p>
+    </div>
+  </div>
+
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total do pedido</span>
+      <strong id="cartTotal">R$ 0,00</strong>
+    </div>
+    <button class="checkout-button" onclick="checkout()">FINALIZAR PEDIDO →</button>
+    <p>O pedido será enviado pelo WhatsApp.</p>
+  </div>
+</aside>
+
+<!-- Modal de produto -->
+<div class="product-modal-backdrop" id="productModal">
+  <div class="product-modal">
+    <button class="close-button modal-close" onclick="closeProduct()">✕</button>
+    <img id="modalImage" src="" alt="">
+    <div class="modal-product-content">
+      <span class="eyebrow">DANKY OFICINAS</span>
+      <h2 id="modalName"></h2>
+      <p id="modalDescription"></p>
+      <strong id="modalPrice" class="modal-price"></strong>
+      <label for="productNote">Observações do pedido</label>
+      <textarea id="productNote" placeholder="Ex.: sem cebola, ponto da carne..."></textarea>
+      <div class="modal-quantity">
+        <button onclick="changeModalQuantity(-1)">−</button>
+        <strong id="modalQuantity">1</strong>
+        <button onclick="changeModalQuantity(1)">+</button>
+      </div>
+      <button class="checkout-button" id="addProductButton">ADICIONAR À SACOLA</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
